@@ -1,0 +1,21 @@
+class: Complaint
+table: civic_complaints
+fields:
+  title: String
+  description: String
+  category: String
+  priority: String
+  status: String
+  location: String
+  reporterName: String
+  reporterUserId: String?
+  createdAt: DateTime
+  updatedAt: DateTime
+  duplicateKey: String
+indexes:
+  civic_complaints_created_at_idx:
+    fields: createdAt
+  civic_complaints_status_idx:
+    fields: status
+  civic_complaints_duplicate_key_idx:
+    fields: duplicateKey

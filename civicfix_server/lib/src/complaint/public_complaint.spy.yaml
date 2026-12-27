@@ -1,0 +1,11 @@
+class: PublicComplaint
+fields:
+  complaintId: int
+  title: String
+  description: String
+  category: String
+  priority: String
+  status: String
+  location: String
+  createdAt: DateTime
+  updatedAt: DateTime

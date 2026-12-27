@@ -1,0 +1,16 @@
+class: AdminApplication
+table: civic_admin_applications
+fields:
+  fullName: String
+  email: String
+  phone: String?
+  reason: String
+  status: String
+  createdAt: DateTime
+  reviewedAt: DateTime?
+  reviewedBy: String?
+indexes:
+  civic_admin_applications_email_idx:
+    fields: email
+  civic_admin_applications_status_idx:
+    fields: status
