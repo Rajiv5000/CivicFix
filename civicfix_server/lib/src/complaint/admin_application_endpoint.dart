@@ -1,4 +1,3 @@
-
 import 'package:serverpod/serverpod.dart';
 import 'package:civicfix_server/src/generated/protocol.dart';
 
@@ -19,8 +18,7 @@ class AdminApplicationEndpoint extends Endpoint {
       throw ArgumentError('Name must be between 2 and 100 characters.');
     }
 
-    if (!RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$')
-        .hasMatch(cleanEmail)) {
+    if (!RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$').hasMatch(cleanEmail)) {
       throw ArgumentError('Please enter a valid email address.');
     }
 
@@ -37,29 +35,26 @@ class AdminApplicationEndpoint extends Endpoint {
     // Prevent multiple pending applications from the same email.
     final existing = await AdminApplication.db.find(
       session,
-      where: (t) =>
-          t.email.equals(cleanEmail) & t.status.equals('Pending'),
+      where: (t) => t.email.equals(cleanEmail) & t.status.equals('Pending'),
       limit: 1,
     );
 
     if (existing.isNotEmpty) {
-  return false;
-}
+      return false;
+    }
 
     final now = DateTime.now().toUtc();
 
     final application = AdminApplication(
       fullName: cleanName,
       email: cleanEmail,
-      phone: cleanPhone == null || cleanPhone.isEmpty
-          ? null
-          : cleanPhone,
+      phone: cleanPhone == null || cleanPhone.isEmpty ? null : cleanPhone,
       reason: cleanReason,
       status: 'Pending',
       createdAt: now,
     );
 
-   await AdminApplication.db.insertRow(session, application);
-return true;
+    await AdminApplication.db.insertRow(session, application);
+    return true;
   }
 }

@@ -1,4 +1,3 @@
-
 import 'package:serverpod/serverpod.dart';
 import 'package:civicfix_server/src/generated/protocol.dart';
 
@@ -65,7 +64,9 @@ class ComplaintEndpoint extends Endpoint {
       throw ArgumentError('Title must be between 5 and 100 characters.');
     }
     if (cleanDescription.length < 15 || cleanDescription.length > 1500) {
-      throw ArgumentError('Description must be between 15 and 1500 characters.');
+      throw ArgumentError(
+        'Description must be between 15 and 1500 characters.',
+      );
     }
     if (cleanLocation.isEmpty || cleanLocation.length > 160) {
       throw ArgumentError('Enter a valid location (max 160 characters).');
@@ -205,7 +206,13 @@ class ComplaintEndpoint extends Endpoint {
     if (_hasAny(value, ['garbage', 'waste', 'dump', 'smell', 'rubbish'])) {
       return 'Sanitation';
     }
-    if (_hasAny(value, ['pothole', 'road', 'footpath', 'sidewalk', 'manhole'])) {
+    if (_hasAny(value, [
+      'pothole',
+      'road',
+      'footpath',
+      'sidewalk',
+      'manhole',
+    ])) {
       return 'Roads';
     }
     if (_hasAny(value, ['streetlight', 'light', 'lamp', 'dark'])) {
@@ -223,12 +230,25 @@ class ComplaintEndpoint extends Endpoint {
   String _scorePriority({required String category, required String text}) {
     final value = text.toLowerCase();
     const urgent = [
-      'accident', 'injury', 'fire', 'open manhole', 'live wire',
-      'electric shock', 'flood', 'collapsed', 'dangerous',
+      'accident',
+      'injury',
+      'fire',
+      'open manhole',
+      'live wire',
+      'electric shock',
+      'flood',
+      'collapsed',
+      'dangerous',
     ];
     const elevated = [
-      'overflow', 'blocked', 'broken', 'severe', 'no water',
-      'sparking', 'school', 'hospital',
+      'overflow',
+      'blocked',
+      'broken',
+      'severe',
+      'no water',
+      'sparking',
+      'school',
+      'hospital',
     ];
 
     if (_hasAny(value, urgent)) return 'High';
